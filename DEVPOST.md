@@ -22,7 +22,7 @@ In India, almost everyone has received an SMS saying "your SBI account will be b
 ## How we built it
 - Python + Streamlit for the web app, deployed free on Streamlit Community Cloud.
 - A rule engine covering 15+ Indian scam patterns (fake KYC, electricity cut-off, parcel/customs, "digital arrest", task jobs, lottery, gift cards, screen-sharing apps), plus link checks for shorteners, cheap domains, raw IPs, look-alike brand domains, punycode and missing HTTPS.
-- AI analysis with Llama models on Groq (text, plus Llama 4 vision for screenshots). The AI receives the rule-engine hits as extra evidence and returns a structured JSON verdict. Google Gemini is supported as a backup.
+- AI analysis on Groq (Llama 3.3 for text, Qwen 3.8 vision for screenshots). The AI receives the rule-engine hits as extra evidence and returns a structured JSON verdict. Google Gemini is supported as a backup.
 - A safe fallback: if the AI is down or out of quota, the app still answers using the rule engine, so it never breaks.
 - A custom dark "hacker" UI using Orbitron, Inter and JetBrains Mono.
 

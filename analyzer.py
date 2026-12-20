@@ -135,7 +135,9 @@ Reply with ONLY a JSON object, no markdown:
   "what_to_do": ["<short action>", "..."]
 }}
 safe_signs must only list things that genuinely make the message MORE trustworthy (leave it empty for scams). Keep every list item under 18 words. If it is a scam, what_to_do must include not clicking/paying/sharing OTP,
-and reporting at cybercrime.gov.in or calling 1930. Write in {language}.
+and reporting at cybercrime.gov.in or calling 1930.
+Write summary, red_flags, safe_signs and what_to_do in {language}, even if the message is in another language or is SAFE.
+Keep verdict and scam_type in English.
 
 Content to check:
 \"\"\"{content}\"\"\"
@@ -236,8 +238,8 @@ def offline_verdict(q: QuickResult) -> dict:
 # ----------------------------------------------------------------- Groq ---
 
 GROQ_URL = "https://api.groq.com/openai/v1"
-GROQ_TEXT = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "meta-llama/llama-4-scout-17b-16e-instruct", "llama-3.1-8b-instant"]
-GROQ_VISION = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+GROQ_TEXT = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"]
+GROQ_VISION = ["qwen/qwen3.8-27b"]  # the Llama 4 vision models were shut down in 2026
 
 
 def _groq_models(api_key: str) -> set[str]:
