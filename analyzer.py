@@ -148,7 +148,10 @@ def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=25_000, retry_options=types.HttpRetryOptions(attempts=1)),
+    )
     flag_text = "; ".join(f.reason for f in (quick.flags if quick else [])) or "none"
     prompt = PROMPT.format(flags=flag_text, language=language,
                            content=text.strip() or "(see the attached screenshot)")
@@ -158,7 +161,7 @@ def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
     cfg = types.GenerateContentConfig(temperature=0.2, response_mime_type="application/json")
     last_err: Exception | None = None
     resp = None
-    for m in ([model] if model else []) + pick_models(client):
+    for m in (([model] if model else []) + pick_models(client))[:4]:
         try:
             resp = client.models.generate_content(model=m, contents=parts, config=cfg)
             break
