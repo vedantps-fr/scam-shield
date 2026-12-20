@@ -144,7 +144,7 @@ Content to check:
 
 def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
             image_mime: str = "image/png", quick: QuickResult | None = None,
-            language: str = "English", model: str = "gemini-2.5-flash") -> dict:
+            language: str = "English", model: str | None = None) -> dict:
     from google import genai
     from google.genai import types
 
@@ -155,11 +155,19 @@ def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
     parts: list = [prompt]
     if image_bytes:
         parts.append(types.Part.from_bytes(data=image_bytes, mime_type=image_mime))
-    resp = client.models.generate_content(
-        model=model,
-        contents=parts,
-        config=types.GenerateContentConfig(temperature=0.2, response_mime_type="application/json"),
-    )
+    cfg = types.GenerateContentConfig(temperature=0.2, response_mime_type="application/json")
+    last_err: Exception | None = None
+    resp = None
+    for m in ([model] if model else []) + pick_models(client):
+        try:
+            resp = client.models.generate_content(model=m, contents=parts, config=cfg)
+            break
+        except Exception as e:  # model retired / not available: try the next one
+            last_err = e
+            if "404" not in str(e) and "NOT_FOUND" not in str(e):
+                raise
+    if resp is None:
+        raise last_err or RuntimeError("No Gemini model available")
     raw = (resp.text or "").strip()
     raw = re.sub(r"^```(?:json)?|```$", "", raw).strip()
     data = json.loads(raw)
@@ -168,6 +176,29 @@ def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
     for k in ("red_flags", "safe_signs", "what_to_do"):
         data[k] = [str(x) for x in data.get(k, []) if str(x).strip()]
     return data
+
+
+_MODELS: list[str] = []
+
+
+def pick_models(client) -> list[str]:
+    """Newest available Gemini 'flash' models first, so retired names never break the app."""
+    global _MODELS
+    if _MODELS:
+        return _MODELS
+    preferred = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    found: list[str] = []
+    try:
+        for m in client.models.list():
+            name = (m.name or "").replace("models/", "")
+            actions = getattr(m, "supported_actions", None) or []
+            if "flash" in name and "generateContent" in actions and not any(x in name for x in ("tts", "image", "live", "audio", "embedding")):
+                found.append(name)
+    except Exception:
+        pass
+    found.sort(reverse=True)
+    _MODELS = list(dict.fromkeys(preferred + found))
+    return _MODELS
 
 
 def offline_verdict(q: QuickResult) -> dict:
