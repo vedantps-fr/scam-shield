@@ -4,6 +4,8 @@
 
 Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
 
+▶️ **Demo video:** https://youtu.be/5dbA3_F1WFg · 🌐 **Live app:** https://scam-shield-vedant.streamlit.app
+
 ## The problem
 Indians lose crores every year to SMS, WhatsApp and email scams: fake KYC blocks, "electricity will be cut tonight",
 parcel/customs fees, part-time "like videos" jobs, fake police "digital arrest" calls and look-alike bank links.
