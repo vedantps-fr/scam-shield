@@ -55,6 +55,11 @@ EXAMPLES = {
 }
 
 
+def fill_example() -> None:
+    """Put the chosen example in the message box (a keyed widget ignores a changed `value`)."""
+    st.session_state["msg"] = EXAMPLES.get(st.session_state["example"], "")
+
+
 def get_secret(name: str) -> str:
     try:
         return st.secrets.get(name, "") or ""
@@ -101,8 +106,8 @@ with st.sidebar:
 tab_text, tab_link, tab_shot = st.tabs(["Message / Email", "Link", "Screenshot"])
 
 with tab_text:
-    ex = st.selectbox("Try an example", ["—"] + list(EXAMPLES))
-    msg = st.text_area("Paste the SMS, WhatsApp message or email", value=EXAMPLES.get(ex, ""), height=170, key="msg")
+    st.selectbox("Try an example", ["—"] + list(EXAMPLES), key="example", on_change=fill_example)
+    msg = st.text_area("Paste the SMS, WhatsApp message or email", height=170, key="msg")
     go_text = st.button("SCAN MESSAGE", key="b1")
 
 with tab_link:
