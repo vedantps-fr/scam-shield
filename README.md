@@ -23,13 +23,13 @@ Most victims aren't careless. They just can't tell a fake message from a real on
    and returns a structured JSON verdict (risk, scam type, red flags, safe signs, actions).
 3. If the AI is down or out of quota, the app falls back to the rule engine, so it never breaks.
 
-## Tech
+## Tech (AI: Groq Llama 4 / Llama 3.3, or Google Gemini)
 Python · Streamlit · Google Gemini (`google-genai`) · custom dark UI (Orbitron, Inter, JetBrains Mono)
 
 ## Run it yourself
 ```bash
 pip install -r requirements.txt
-mkdir -p .streamlit && echo 'GEMINI_API_KEY = "your-key-here"' > .streamlit/secrets.toml
+mkdir -p .streamlit && echo 'GROQ_API_KEY = "your-key-here"' > .streamlit/secrets.toml
 streamlit run app.py
 ```
 Get a free Gemini key at https://aistudio.google.com/apikey. The key stays in `secrets.toml`, which is git-ignored.

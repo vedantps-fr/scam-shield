@@ -231,3 +231,60 @@ def offline_verdict(q: QuickResult) -> dict:
         "safe_signs": [],
         "what_to_do": todo,
     }
+
+
+# ----------------------------------------------------------------- Groq ---
+
+GROQ_URL = "https://api.groq.com/openai/v1"
+GROQ_TEXT = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "meta-llama/llama-4-scout-17b-16e-instruct", "llama-3.1-8b-instant"]
+GROQ_VISION = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+
+
+def _groq_models(api_key: str) -> set[str]:
+    import requests
+    try:
+        r = requests.get(f"{GROQ_URL}/models", headers={"Authorization": f"Bearer {api_key}"}, timeout=10)
+        return {m["id"] for m in r.json().get("data", []) if m.get("active", True)}
+    except Exception:
+        return set()
+
+
+def groq_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
+              image_mime: str = "image/png", quick: QuickResult | None = None,
+              language: str = "English") -> dict:
+    import base64
+    import requests
+
+    flag_text = "; ".join(f.reason for f in (quick.flags if quick else [])) or "none"
+    prompt = PROMPT.format(flags=flag_text, language=language,
+                           content=text.strip() or "(see the attached screenshot)")
+    content: list | str = prompt
+    if image_bytes:
+        b64 = base64.b64encode(image_bytes).decode()
+        content = [{"type": "text", "text": prompt},
+                   {"type": "image_url", "image_url": {"url": f"data:{image_mime};base64,{b64}"}}]
+    available = _groq_models(api_key)
+    wanted = GROQ_VISION if image_bytes else GROQ_TEXT
+    models = [m for m in wanted if not available or m in available]
+    if not models and available and image_bytes:
+        models = [m for m in available if "llama-4" in m or "vision" in m]
+    if not models:
+        raise RuntimeError("No suitable Groq model available")
+    last = None
+    for m in models[:3]:
+        r = requests.post(f"{GROQ_URL}/chat/completions", timeout=40,
+                          headers={"Authorization": f"Bearer {api_key}"},
+                          json={"model": m, "temperature": 0.2,
+                                "response_format": {"type": "json_object"},
+                                "messages": [{"role": "user", "content": content}]})
+        if r.status_code == 200:
+            raw = r.json()["choices"][0]["message"]["content"]
+            raw = re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip()
+            data = json.loads(raw)
+            data["verdict"] = str(data.get("verdict", "SUSPICIOUS")).upper()
+            data["risk"] = max(0, min(100, int(data.get("risk", 50))))
+            for k in ("red_flags", "safe_signs", "what_to_do"):
+                data[k] = [str(x) for x in data.get(k, []) if str(x).strip()]
+            return data
+        last = f"{r.status_code} {r.text[:120]}"
+    raise RuntimeError(f"Groq error {last}")

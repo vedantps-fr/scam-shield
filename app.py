@@ -4,7 +4,7 @@ import html
 
 import streamlit as st
 
-from analyzer import ai_scan, offline_verdict, quick_scan
+from analyzer import ai_scan, groq_scan, offline_verdict, quick_scan
 
 st.set_page_config(page_title="Scam Shield", page_icon="🛡️", layout="centered")
 
@@ -45,9 +45,9 @@ EXAMPLES = {
 }
 
 
-def get_key() -> str:
+def get_secret(name: str) -> str:
     try:
-        return st.secrets.get("GEMINI_API_KEY", "")
+        return st.secrets.get(name, "") or ""
     except Exception:
         return ""
 
@@ -116,20 +116,24 @@ elif go_shot and not shot:
     st.warning("Upload a screenshot first.")
 elif content or image:
     q = quick_scan(content)
-    key = get_key()
+    groq_key, gemini_key = get_secret("GROQ_API_KEY"), get_secret("GEMINI_API_KEY")
     result, ai_used = None, False
-    if key:
+    if groq_key or gemini_key:
         with st.spinner("Scanning with AI..."):
             try:
-                result = ai_scan(key, text=content, image_bytes=image, image_mime=mime,
-                                 quick=q, language=language)
+                if groq_key:
+                    result = groq_scan(groq_key, text=content, image_bytes=image, image_mime=mime,
+                                       quick=q, language=language)
+                else:
+                    result = ai_scan(gemini_key, text=content, image_bytes=image, image_mime=mime,
+                                     quick=q, language=language)
                 ai_used = True
             except Exception as e:  # network, quota or parsing issue
                 why = "AI quota used up" if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) else type(e).__name__
                 st.info(f"AI check unavailable right now ({why}). Showing rule-based result.")
     if result is None:
         if image is not None:
-            st.error("Screenshot scanning needs the AI key. Paste the text instead, or add a GEMINI_API_KEY.")
+            st.error("Screenshot scanning needs the AI key. Paste the text instead, or add an AI key.")
             st.stop()
         result = offline_verdict(q)
     render(result, ai_used)
