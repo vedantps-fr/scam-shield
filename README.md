@@ -19,12 +19,12 @@ Most victims aren't careless. They just can't tell a fake message from a real on
 ## How the AI works
 1. **Rule engine (offline, instant):** 15+ Indian scam patterns and link checks (shorteners, cheap domains,
    raw IPs, look-alike brand domains, punycode, no HTTPS). Works even with no internet AI.
-2. **Google Gemini (multimodal):** reads the text or screenshot, gets the rule hits as extra evidence,
+2. **AI (Groq Llama, Gemini backup):** reads the text or screenshot, gets the rule hits as extra evidence,
    and returns a structured JSON verdict (risk, scam type, red flags, safe signs, actions).
 3. If the AI is down or out of quota, the app falls back to the rule engine, so it never breaks.
 
 ## Tech (AI: Groq Llama 4 / Llama 3.3, or Google Gemini)
-Python · Streamlit · Google Gemini (`google-genai`) · custom dark UI (Orbitron, Inter, JetBrains Mono)
+Python · Streamlit · Groq (Llama 3.3 + Llama 4 vision) · Google Gemini backup · custom dark UI (Orbitron, Inter, JetBrains Mono)
 
 ## Run it yourself
 ```bash
