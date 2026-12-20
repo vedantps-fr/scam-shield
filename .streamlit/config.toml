@@ -4,3 +4,10 @@ primaryColor = "#39ff88"
 backgroundColor = "#05080a"
 secondaryBackgroundColor = "#0b1410"
 textColor = "#cfe9d8"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[ui]
+hideTopBar = true

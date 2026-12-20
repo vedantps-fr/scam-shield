@@ -29,6 +29,8 @@ textarea, input { font-family: 'JetBrains Mono', monospace !important; backgroun
 .card li { margin: 4px 0; }
 .foot { color: #4d6b5a; font-size: 12px; margin-top: 28px; text-align: center; }
 .stTabs [data-baseweb="tab"] { font-family: 'Orbitron', sans-serif; letter-spacing: .05em; color: #7fa892; }
+header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stToolbarActions"], [data-testid="stMainMenu"], #MainMenu, [data-testid="stDecoration"], [data-testid="stStatusWidget"], footer { display: none !important; visibility: hidden !important; }
+[data-testid="manage-app-button"], [class*="viewerBadge"], [class*="profileContainer"], [class*="_container_gzau3"], a[href*="streamlit.io/cloud"], div[class*="viewerBadge_container"] { display: none !important; }
 .stTabs [aria-selected="true"] { color: #39ff88 !important; }
 </style>
 """
