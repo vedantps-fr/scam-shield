@@ -125,7 +125,7 @@ elif content or image:
                                  quick=q, language=language)
                 ai_used = True
             except Exception as e:  # network, quota or parsing issue
-                st.info(f"AI check unavailable right now ({type(e).__name__}). Showing rule-based result.")
+                st.info(f"AI check unavailable right now ({type(e).__name__}: {str(e)[:160]}). Showing rule-based result.")
     if result is None:
         if image is not None:
             st.error("Screenshot scanning needs the AI key. Paste the text instead, or add a GEMINI_API_KEY.")
