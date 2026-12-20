@@ -164,7 +164,8 @@ def ai_scan(api_key: str, text: str = "", image_bytes: bytes | None = None,
             break
         except Exception as e:  # model retired / not available: try the next one
             last_err = e
-            if "404" not in str(e) and "NOT_FOUND" not in str(e):
+            msg = str(e)
+            if not any(c in msg for c in ("404", "NOT_FOUND", "429", "RESOURCE_EXHAUSTED")):
                 raise
     if resp is None:
         raise last_err or RuntimeError("No Gemini model available")
@@ -186,7 +187,7 @@ def pick_models(client) -> list[str]:
     global _MODELS
     if _MODELS:
         return _MODELS
-    preferred = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    preferred = ["gemini-flash-lite-latest", "gemini-flash-latest"]
     found: list[str] = []
     try:
         for m in client.models.list():
