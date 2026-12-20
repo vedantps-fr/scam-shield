@@ -6,8 +6,5 @@ secondaryBackgroundColor = "#0b1410"
 textColor = "#cfe9d8"
 
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
 showSidebarNavigation = false
-
-[ui]
-hideTopBar = true

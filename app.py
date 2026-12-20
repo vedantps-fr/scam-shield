@@ -29,7 +29,15 @@ textarea, input { font-family: 'JetBrains Mono', monospace !important; backgroun
 .card li { margin: 4px 0; }
 .foot { color: #4d6b5a; font-size: 12px; margin-top: 28px; text-align: center; }
 .stTabs [data-baseweb="tab"] { font-family: 'Orbitron', sans-serif; letter-spacing: .05em; color: #7fa892; }
-header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stToolbarActions"], [data-testid="stMainMenu"], #MainMenu, [data-testid="stDecoration"], [data-testid="stStatusWidget"], footer { display: none !important; visibility: hidden !important; }
+header[data-testid="stHeader"] { background: transparent !important; }
+a[href*="github.com"], [data-testid="stToolbarActionButton"]:has(a[href*="github.com"]), [data-testid="stAppDeployButton"], [data-testid="stDecoration"], footer { display: none !important; }
+/* keep the dark look even if the menu's theme is switched to Light */
+.stApp, [data-testid="stSidebar"], [data-testid="stSidebarContent"] { background: #05080a !important; color: #cfe9d8 !important; }
+[data-testid="stSidebar"] { background: #0a120e !important; }
+label, .stMarkdown, .stMarkdown p, [data-testid="stWidgetLabel"] p, [data-testid="stCaptionContainer"], .stTabs [data-baseweb="tab"] p { color: #cfe9d8 !important; }
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="textarea"] { background: #0b1410 !important; border-color: #1d3b2a !important; color: #a8d5b8 !important; }
+[data-baseweb="select"] span, [data-baseweb="select"] div { color: #a8d5b8 !important; }
+[data-testid="stFileUploaderDropzone"] { background: #0b1410 !important; color: #a8d5b8 !important; border: 1px dashed #1d3b2a !important; }
 [data-testid="manage-app-button"], [class*="viewerBadge"], [class*="profileContainer"], [class*="_container_gzau3"], a[href*="streamlit.io/cloud"], div[class*="viewerBadge_container"] { display: none !important; }
 .stTabs [aria-selected="true"] { color: #39ff88 !important; }
 </style>
