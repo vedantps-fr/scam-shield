@@ -53,7 +53,7 @@ python, streamlit, groq, llama, gemini, regex
 ## Links
 - Live app: https://scam-shield-vedant.streamlit.app
 - Code: https://github.com/vedantps-fr/scam-shield
-- Demo video: https://youtu.be/5dbA3_F1WFg
+- Demo video: https://youtu.be/G7ISyg0CkCs
 
 ## Note for judges
 All code was written during ForgeHacks (Dec 20–27, 2026). AI coding tools were used to help build it, as the rules allow.
