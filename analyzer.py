@@ -134,7 +134,7 @@ Reply with ONLY a JSON object, no markdown:
   "safe_signs": ["<short reason>", "..."],
   "what_to_do": ["<short action>", "..."]
 }}
-Keep every list item under 18 words. If it is a scam, what_to_do must include not clicking/paying/sharing OTP,
+safe_signs must only list things that genuinely make the message MORE trustworthy (leave it empty for scams). Keep every list item under 18 words. If it is a scam, what_to_do must include not clicking/paying/sharing OTP,
 and reporting at cybercrime.gov.in or calling 1930. Write in {language}.
 
 Content to check:
