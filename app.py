@@ -69,11 +69,14 @@ def esc(s: str) -> str:
 def render(r: dict, ai_used: bool) -> None:
     v = r["verdict"] if r["verdict"] in COLORS else "SUSPICIOUS"
     c = COLORS[v]
+    stype = str(r.get("scam_type", "") or "").strip()
+    if stype.lower() in ("", "none", "unknown", "n/a", "na", "-", "detected by red-flag rules", "not a scam", "safe"):
+        stype = "—"
     items = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     body = f"""
 <div class="card" style="--c:{c}">
   <div class="verdict">{LABELS[v]}</div>
-  <div class="meta">RISK {r['risk']}% · {esc(r.get('scam_type', ''))} · {'AI + rules' if ai_used else 'rules only'}</div>
+  <div class="meta">RISK {r['risk']}% · TYPE: {esc(stype)} · {'AI + rules' if ai_used else 'rules only'}</div>
   <div class="bar"><div style="width:{r['risk']}%"></div></div>
   <p style="margin:10px 0 0">{esc(r.get('summary', ''))}</p>
 """

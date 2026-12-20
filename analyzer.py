@@ -128,7 +128,7 @@ Reply with ONLY a JSON object, no markdown:
 {{
   "verdict": "SCAM" | "SUSPICIOUS" | "SAFE",
   "risk": <integer 0-100>,
-  "scam_type": "<short name, e.g. 'Fake KYC / bank block', or 'None'>",
+  "scam_type": "<short name, e.g. 'Fake KYC / bank block'; use 'Unknown' if it is not a known scam type>",
   "summary": "<one plain sentence a 12-year-old understands>",
   "red_flags": ["<short reason>", "..."],
   "safe_signs": ["<short reason>", "..."],
@@ -223,7 +223,7 @@ def offline_verdict(q: QuickResult) -> dict:
     return {
         "verdict": verdict,
         "risk": q.score,
-        "scam_type": "Detected by red-flag rules" if q.flags else "None",
+        "scam_type": "Unknown",
         "summary": ("This message shows several classic scam warning signs." if verdict == "SCAM"
                     else "Some warning signs found. Be careful." if verdict == "SUSPICIOUS"
                     else "No common scam warning signs were found."),
